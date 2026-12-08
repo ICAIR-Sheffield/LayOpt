@@ -236,7 +236,7 @@ def stop_violation(
     int
         Number of members added.
     float
-        The violation of the most violated member
+        The violation of the most violated member.
     """
     lst = np.where(potential_members[:, 3] == False)[0]  # pylint: disable=singleton-comparison
     c_n = potential_members[lst]
@@ -549,8 +549,7 @@ def stop_primal_violation_pattern(
     bool
         ``True`` if converged and no load cases added.
     float
-        The violation value of the most violated case
-
+        The violation value of the most violated case.
     """
     tol = 0.9999  # lambda must be >= 1 to be considered feasible
     area_tol = 1e-8  # members with area below this are treated as having zero area
