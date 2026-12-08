@@ -551,7 +551,7 @@ def test_stop_primal_violation(
     with (
         Pool(processes=cores) if use_pool else nullcontext() as pool,
     ):
-        actual_converge = layopt.stop_primal_violation_pattern(
+        actual_converge, _ = layopt.stop_primal_violation_pattern(
             nodes,
             active_members,
             areas,
@@ -736,7 +736,7 @@ def test_stop_violation(
 ):
     """Test that the function sets members active correctly and returns non-negative integer."""
     structure = request.getfixturevalue(structure_fixture)
-    actual_num_added = layopt.stop_violation(
+    actual_num_added, _ = layopt.stop_violation(
         nodal_coords=structure["nodes"],
         potential_members=structure["active_members"],
         dof=structure["dof"],
