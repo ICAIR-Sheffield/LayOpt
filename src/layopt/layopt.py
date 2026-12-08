@@ -261,7 +261,7 @@ def stop_violation(
             )
             y += np.amax(yk, axis=0)
     vio_c_n = np.where(y > 1.000)[0]
-    worst_violation = max(y)
+    worst_violation = max(y) if len(y) > 0 else 1.0
     vio_sort = np.flipud(np.argsort(y[vio_c_n]))
     num = ceil(0.1 * (len(potential_members) - len(c_n)))  # size of existing problem
     for i in range(min(num, len(vio_sort))):
