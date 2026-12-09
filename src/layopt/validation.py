@@ -159,17 +159,13 @@ LAYOPT_CONFIG_SCHEMA = Schema(
             np.ndarray,
             error="Invalid value for 'filter_levels', this should be an array of floats.",
         ),
-        "primal_method": Or(
-            And(
-                str,
-                Or(
-                    "residual",
-                    "load_factor",
-                    "none",
-                ),
+        "primal_method": And(
+            str,
+            Or(
+                "load_factor",
+                "none",
             ),
-            None,
-            error="Invalid value in config for 'primal_method', this should be 'residual', 'load_factor' or 'none'.",
+            error="Invalid value in config for 'primal_method', this should be 'load_factor' or 'none'.",
         ),
         "problem_name": Use(
             str, error="Invalid value for 'problem_name', should be a string."
