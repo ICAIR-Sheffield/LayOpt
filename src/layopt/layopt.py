@@ -734,7 +734,7 @@ def stop_primal_violation_pattern(
                 if distinct:
                     load_case_active[k] = True
                     logger.info(
-                        f"  Adding {len(violations_added_this_iter) + 1} distinct pattern {k}: lambda={violation_key[k]:.3f}"
+                        f"  Adding distinct pattern #{len(violations_added_this_iter) + 1} ({k}): lambda={violation_key[k]:.3f}"
                     )
                     violations_added_this_iter.append(k)
                     by_violation.remove(k)
@@ -847,11 +847,6 @@ def trussopt(
                 continue  # small vol decrease = member adding close to convergence
 
             # outer loop - adding of pattern load cases based on primal violation
-            # if stopPrimalViolationPattern(nodal_coords, c_n, a, structure.all_patterns, structure.load_case_active, dof, st, sc):
-            #     if numAdded > 0: # only fully terminate when no members violate
-            #         continue
-            #     else:
-            #         break
 
             if structure.primal_adaptivity:
                 if parameters.primal_method == "residual":
