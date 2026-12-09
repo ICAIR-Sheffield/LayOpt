@@ -165,10 +165,11 @@ LAYOPT_CONFIG_SCHEMA = Schema(
                 Or(
                     "residual",
                     "load_factor",
+                    "none",
                 ),
             ),
             None,
-            error="Invalid value in config for 'primal_methods', this should be 'residual', 'load_factor' or missing.",
+            error="Invalid value in config for 'primal_method', this should be 'residual', 'load_factor' or 'none'.",
         ),
         "problem_name": Use(
             str, error="Invalid value for 'problem_name', should be a string."
