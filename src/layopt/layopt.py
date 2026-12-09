@@ -269,7 +269,7 @@ def stop_violation(
 # class attributes for use in `_init_worker` and `_solve_batch_load_cases`
 class _WorkerState:
     """
-    Per process objects for `stop_primal_violation_pattern` worker pool.
+    Per process objects for `stop_primal_violation` worker pool.
     """
 
     def __init__(self) -> None:
@@ -385,7 +385,7 @@ def _solve_batch_load_cases(
 # violation criterion: check if lambda >= 1
 # if so, structure can carry full load so no violation
 # else structure can only carry some of the load, violation, so add load case
-def stop_primal_violation_pattern(
+def stop_primal_violation(
     nodal_coords: npt.NDArray[np.float64],
     c_n: npt.NDArray[np.float64],
     areas: npt.NDArray[np.float64],
@@ -747,7 +747,7 @@ def trussopt(
             if structure.primal_adaptivity:
                 if parameters.primal_method == "load_factor":
                     # Use load factor LP
-                    converged = stop_primal_violation_pattern(
+                    converged = stop_primal_violation(
                         structure.nodes,
                         active_members,
                         filter_areas,
