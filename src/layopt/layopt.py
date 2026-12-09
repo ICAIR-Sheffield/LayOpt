@@ -266,119 +266,10 @@ def stop_violation(
     return min(num, len(vio_sort))
 
 
-# ns-rse 2026-03-23 : Could this comment perhaps form the extended description for the function?
-# add new pattern load cases primal violation
-# violation criterion: check if min over active j of ||B*q[j] - f[k]*dof|| > tol
-# (essentially checking if Bq-f=0)
-# for each inactive load pattern, check whether any existing active solution
-# q[j] already satisfies equilibrium for that load pattern. if not, pattern
-# is violated and is added
-def stop_primal_violation_residual(
-    nodal_coords: npt.NDArray[np.float64],
-    c_n: npt.NDArray[np.float64],
-    forces: list[npt.NDArray[np.float64]],
-    all_patterns: list[npt.NDArray[np.float64]],
-    load_case_active: npt.NDArray[np.bool],
-    dof: npt.NDArray[np.float64],
-) -> bool:
-    """
-    Check for primal violation (equilibrium constraint violation) and add new load cases.
-
-    Parameters
-    ----------
-    nodal_coords : npt.NDArray
-        Nodal coordinates.
-    c_n : npt.NDArray
-        Active members.
-    forces : list
-        Member forces.
-    all_patterns : list[npt.NDArray[np.float64]]
-        All load cases.
-    load_case_active : npt.NDArray[np.bool]
-        For each load case, bool set to ``True`` if active, ``False`` otherwise.
-    dof : npt.NDArray[np.float64]
-        Degrees of freedom.
-
-    Returns
-    -------
-    bool
-        True if converged and no load cases added.
-    """
-    tol = 1e-5
-    eq_matrix_b = calc_eq_matrix_b(nodal_coords, c_n, dof).tocsc()
-
-    total_violation = np.zeros(len(all_patterns))
-
-    # loop through all (active and inactive) pattern load cases
-    for k, _ in enumerate(all_patterns):
-        if load_case_active[k]:
-            continue  # skip active cases
-
-        fk_dof = all_patterns[k] * dof
-        residuals = [
-            np.linalg.norm(eq_matrix_b.dot(force) - fk_dof) for force in forces
-        ]
-
-        # find min of residuals over active pattern load cases
-        total_violation[k] = min(residuals)
-
-    violated = (
-        total_violation > tol
-    )  # true if there are violated cases need to be added
-    n_to_add = max(1, ceil(len(all_patterns) / 10))  # limit on num to add
-
-    if any(violated):
-        # ns-rse 2026-03-17 : extract sorting violations to its own function
-        # Sort by violation severity
-        by_violation = sorted(
-            [i for i in range(len(total_violation)) if total_violation[i] > tol],
-            key=lambda k: total_violation[k],
-            reverse=True,
-        )
-
-        if len(by_violation) == 0:
-            return True
-
-        # Active most violated load pattern
-        load_case_active[by_violation[0]] = True
-        violations_added_this_iter = [by_violation[0]]
-        by_violation.pop(0)
-
-        # Add distinct cases
-        # distinct if violated load pattern vector (after normalisation)
-        # is not parallel to added load pattern vector (after normalisation)
-        # (with current loading everything should be distinct?)
-        for _ in range(n_to_add - 1):
-            if len(by_violation) == 0:
-                break
-            added_case = False
-            for k in by_violation:
-                fk = all_patterns[k]
-                fk_norm = fk / (np.linalg.norm(fk) + 1e-12)
-                distinct = True
-                for j in violations_added_this_iter:
-                    fj = all_patterns[j]
-                    fj_norm = fj / (np.linalg.norm(fj) + 1e-12)
-                    if np.dot(fk_norm, fj_norm) > 0.99:
-                        distinct = False
-                        break
-                if distinct:
-                    load_case_active[k] = True
-                    violations_added_this_iter.append(k)
-                    by_violation.remove(k)
-                    added_case = True
-                    break
-            if not added_case:
-                break
-
-        return False  # cases added, keep going
-    return True  # converged, terminate
-
-
 # class attributes for use in `_init_worker` and `_solve_batch_load_cases`
 class _WorkerState:
     """
-    Per process objects for `stop_primal_violation_pattern` worker pool.
+    Per process objects for `stop_primal_violation` worker pool.
     """
 
     def __init__(self) -> None:
@@ -494,7 +385,7 @@ def _solve_batch_load_cases(
 # violation criterion: check if lambda >= 1
 # if so, structure can carry full load so no violation
 # else structure can only carry some of the load, violation, so add load case
-def stop_primal_violation_pattern(
+def stop_primal_violation(
     nodal_coords: npt.NDArray[np.float64],
     c_n: npt.NDArray[np.float64],
     areas: npt.NDArray[np.float64],
@@ -854,19 +745,9 @@ def trussopt(
             #         break
 
             if structure.primal_adaptivity:
-                if parameters.primal_method == "residual":
-                    # Use equilibrium residual check
-                    converged = stop_primal_violation_residual(
-                        structure.nodes,
-                        active_members,
-                        filter_forces,
-                        structure.all_patterns,
-                        structure.load_case_active,
-                        structure.dof,
-                    )
-                elif parameters.primal_method == "load_factor":
+                if parameters.primal_method == "load_factor":
                     # Use load factor LP
-                    converged = stop_primal_violation_pattern(
+                    converged = stop_primal_violation(
                         structure.nodes,
                         active_members,
                         filter_areas,
