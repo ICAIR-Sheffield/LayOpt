@@ -261,7 +261,9 @@ def stop_violation(
             )
             y += np.amax(yk, axis=0)
     vio_c_n = np.where(y > 1.000)[0]
-    worst_violation = max(y) if len(vio_c_n) > 0 else 1.0 # existing members have violation = 1.0 so cannot be less.
+    worst_violation = (
+        max(y) if len(vio_c_n) > 0 else 1.0
+    )  # existing members have violation = 1.0 so cannot be less.
     vio_sort = np.flipud(np.argsort(y[vio_c_n]))
     num = ceil(0.1 * (len(potential_members) - len(c_n)))  # size of existing problem
     for i in range(min(num, len(vio_sort))):
@@ -897,7 +899,12 @@ def trussopt(
                         pool,
                         parameters.cores,
                     )
-                    upper_bound = min(upper_bound, vol / primal_violation if primal_violation > 0 else float("inf"))
+                    upper_bound = min(
+                        upper_bound,
+                        vol / primal_violation
+                        if primal_violation > 0
+                        else float("inf"),
+                    )
                 # ns-rse 2026-03-17 : leaves scope for 'converged' to not be assigned if `primal_method` never matches
                 if not converged:  # pylint: disable=possibly-used-before-assignment
                     continue  # Cases added, keep iterating
