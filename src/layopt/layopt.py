@@ -261,7 +261,7 @@ def stop_violation(
             )
             y += np.amax(yk, axis=0)
     vio_c_n = np.where(y > 1.000)[0]
-    worst_violation = max(y) if len(y) > 0 else 1.0
+    worst_violation = max(y) if len(vio_c_n) > 0 else 1.0 # existing members have violation = 1.0 so cannot be less.
     vio_sort = np.flipud(np.argsort(y[vio_c_n]))
     num = ceil(0.1 * (len(potential_members) - len(c_n)))  # size of existing problem
     for i in range(min(num, len(vio_sort))):
@@ -681,8 +681,8 @@ def stop_primal_violation_pattern(
 
         violated = violation_key < tol
 
-    max_violation = np.amin(violation_key)
-    max_violation = min(max_violation, 1.0)
+    worst_violation = np.amin(violation_key)
+    worst_violation = min(worst_violation, 1.0)
 
     n_to_add = max(1, ceil(len(all_patterns) / 10))
 
@@ -695,7 +695,7 @@ def stop_primal_violation_pattern(
         )
 
         if len(by_violation) == 0:
-            return (True, max_violation)
+            return (True, worst_violation)
 
         # Add most violated (lowest lambda)
         most_violated_id = by_violation[0]
@@ -755,8 +755,8 @@ def stop_primal_violation_pattern(
             if not added_case:
                 break
 
-        return False, max_violation  # cases added, keep going
-    return True, max_violation  # converged, terminate
+        return False, worst_violation  # cases added, keep going
+    return True, worst_violation  # converged, terminate
 
 
 # Main function - edited for pattern loading
@@ -841,7 +841,7 @@ def trussopt(
             n_active = int(np.sum(structure.load_case_active))
             # ns-rse 2026-03-23 : Could this perhaps be debugging?
             logger.info(
-                f"Iteration: {itr}, vol: {vol:.6}, bounds: {lower_bound:.4}-{upper_bound:.4} mems: {len(active_members)} active load cases:{n_active}/{len(structure.all_patterns)}"
+                f"Iteration: {itr}, vol: {vol:.6}, bounds: {lower_bound:.6}-{upper_bound:.6} mems: {len(active_members)} active load cases:{n_active}/{len(structure.all_patterns)}"
             )
 
             # inner loop - adding of members based on dual violation
@@ -882,7 +882,7 @@ def trussopt(
                     )
                 elif parameters.primal_method == "load_factor":
                     # Use load factor LP
-                    converged, max_violation = stop_primal_violation_pattern(
+                    converged, primal_violation = stop_primal_violation_pattern(
                         structure.nodes,
                         active_members,
                         filter_areas,
@@ -897,7 +897,7 @@ def trussopt(
                         pool,
                         parameters.cores,
                     )
-                    upper_bound = min(upper_bound, vol / max_violation)
+                    upper_bound = min(upper_bound, vol / primal_violation if primal_violation > 0 else float("inf"))
                 # ns-rse 2026-03-17 : leaves scope for 'converged' to not be assigned if `primal_method` never matches
                 if not converged:  # pylint: disable=possibly-used-before-assignment
                     continue  # Cases added, keep iterating
