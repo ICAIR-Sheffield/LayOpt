@@ -543,7 +543,7 @@ def test_stop_primal_violation(
     expected_converge: bool,
 ) -> None:
     """Test for convergence based on whether all load cases active."""
-    # `stop_primal_violation_pattern` changes `load_case_active` in place
+    # `stop_primal_violation` changes `load_case_active` in place
     # so copy to ensure back to original fixture state between runs
     load_case_active = load_case_active.copy()
     use_pool = cores > 1
@@ -551,7 +551,7 @@ def test_stop_primal_violation(
     with (
         Pool(processes=cores) if use_pool else nullcontext() as pool,
     ):
-        actual_converge = layopt.stop_primal_violation_pattern(
+        actual_converge = layopt.stop_primal_violation(
             nodes,
             active_members,
             areas,

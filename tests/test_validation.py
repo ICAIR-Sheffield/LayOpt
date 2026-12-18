@@ -110,14 +110,9 @@ def test_validate_config_exceptions(
     ("options", "expectation"),
     [
         pytest.param(
-            {"primal_method": None},
+            {"primal_method": "none"},
             does_not_raise(),
             id="primal_method None",
-        ),
-        pytest.param(
-            {"primal_method": "residual"},
-            does_not_raise(),
-            id="primal_method residual",
         ),
         pytest.param(
             {"primal_method": "load_factor"},
