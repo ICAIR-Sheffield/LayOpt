@@ -106,7 +106,7 @@
 # name: test_trussopt[1x1_clarabel].1
   '''
       problem_name filter_level width height n_load_points n_patterns_total n_patterns_active load_large load_small iterations final_volume n_members_final n_nodes n_ground_structure primal_method               notes
-  0  1x1 structure          1.0     1      1             1                2                 1       50.0        5.0          2        150.0               6       4                  6   load_factor  1x1 structure test
+  0  1x1 structure          1.0     1      1             1                2                 1       50.0        5.0          1        150.0               6       4                  6   load_factor  1x1 structure test
   '''
 # ---
 # name: test_trussopt[1x1_mosek]
@@ -121,7 +121,7 @@
 # name: test_trussopt[1x1_mosek].1
   '''
       problem_name filter_level width height n_load_points n_patterns_total n_patterns_active load_large load_small iterations final_volume n_members_final n_nodes n_ground_structure primal_method               notes
-  0  1x1 structure          1.0     1      1             1                2                 1       50.0        5.0          2        150.0               6       4                  6   load_factor  1x1 structure test
+  0  1x1 structure          1.0     1      1             1                2                 1       50.0        5.0          1        150.0               6       4                  6   load_factor  1x1 structure test
   '''
 # ---
 # name: test_trussopt[2x2_clarabel]
@@ -186,7 +186,7 @@
 # name: test_trussopt[parallel_forces_clarabel].1
   '''
         problem_name filter_level width height n_load_points n_patterns_total n_patterns_active load_large load_small iterations final_volume n_members_final n_nodes n_ground_structure primal_method                 notes
-  0  parallel forces          1.0     3      1             2                4                 1       50.0        5.0          2       1500.0              16       8                 20   load_factor  parallel forces test
+  0  parallel forces          1.0     3      1             2                4                 1       50.0        5.0          1       1500.0              16       8                 20   load_factor  parallel forces test
   '''
 # ---
 # name: test_trussopt[parallel_forces_mosek]
@@ -211,7 +211,7 @@
 # name: test_trussopt[parallel_forces_mosek].1
   '''
         problem_name filter_level width height n_load_points n_patterns_total n_patterns_active load_large load_small iterations final_volume n_members_final n_nodes n_ground_structure primal_method                 notes
-  0  parallel forces          1.0     3      1             2                4                 1       50.0        5.0          2       1500.0              16       8                 20   load_factor  parallel forces test
+  0  parallel forces          1.0     3      1             2                4                 1       50.0        5.0          1       1500.0              16       8                 20   load_factor  parallel forces test
   '''
 # ---
 # name: test_trussopt[short_cantilever_clarabel]
@@ -230,7 +230,7 @@
 # name: test_trussopt[short_cantilever_clarabel].1
   '''
          problem_name filter_level width height n_load_points n_patterns_total n_patterns_active load_large load_small iterations final_volume n_members_final n_nodes n_ground_structure primal_method                  notes
-  0  short cantilever          1.0     3      6             1                2                 1       50.0        5.0          2        300.0              81      28                251   load_factor  short cantliever test
+  0  short cantilever          1.0     3      6             1                2                 1       50.0        5.0          1        300.0              81      28                251   load_factor  short cantliever test
   '''
 # ---
 # name: test_trussopt[short_cantilever_mosek]
@@ -399,7 +399,7 @@
 # name: test_trussopt[spanning_example_pinned_clarabel].1
   '''
          problem_name filter_level width height n_load_points n_patterns_total n_patterns_active load_large load_small iterations final_volume n_members_final n_nodes n_ground_structure primal_method                  notes
-  0  spanning example          1.0    18      4             2                4                 3       3.75      0.204          9   172.092001             433      95               2734   load_factor  spanning example test
+  0  spanning example          1.0    18      4             2                4                 3       3.75      0.204          8   172.092001             433      95               2734   load_factor  spanning example test
   '''
 # ---
 # name: test_trussopt[spanning_example_pinned_mosek]
