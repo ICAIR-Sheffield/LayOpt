@@ -843,15 +843,10 @@ def trussopt(
                 structure,
                 weights,
             )
-            if not (0.99 * last_volume) < vol < (1.0001 * last_volume):
+            if n_added > 0 and not (0.99 * last_volume) < vol < (1.0001 * last_volume):
                 continue  # small vol decrease = member adding close to convergence
 
             # outer loop - adding of pattern load cases based on primal violation
-            # if stopPrimalViolationPattern(nodal_coords, c_n, a, structure.all_patterns, structure.load_case_active, dof, st, sc):
-            #     if numAdded > 0: # only fully terminate when no members violate
-            #         continue
-            #     else:
-            #         break
 
             if structure.primal_adaptivity:
                 if parameters.primal_method == "residual":
