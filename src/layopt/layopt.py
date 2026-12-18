@@ -625,7 +625,7 @@ def stop_primal_violation(
                 if distinct:
                     load_case_active[k] = True
                     logger.info(
-                        f"  Adding {len(violations_added_this_iter) + 1} distinct pattern {k}: lambda={violation_key[k]:.3f}"
+                        f"  Adding distinct pattern #{len(violations_added_this_iter) + 1} ({k}): lambda={violation_key[k]:.3f}"
                     )
                     violations_added_this_iter.append(k)
                     by_violation.remove(k)
