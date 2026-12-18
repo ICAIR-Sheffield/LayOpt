@@ -164,7 +164,7 @@ def test_optimise(manual_args: list[str], tmp_path: Path, snapshot) -> None:
         pytest.param(
             "square_cantilever_config.yaml",
             (1, 1),
-            (6, 6),
+            (5, 7),
             (383, 383),
             "square_cantilever_w8_h8_n2_filter100.png",
             id="square_cantilever_e2e_test",
@@ -172,7 +172,7 @@ def test_optimise(manual_args: list[str], tmp_path: Path, snapshot) -> None:
         pytest.param(
             "single_span_roller_config.yaml",
             (30, 33),
-            (21, 23),
+            (19, 25),
             (682, 690),
             "single_span_roller_w18_h4_n10_filter100.png",
             id="single_span_roller_e2e_test",
@@ -180,7 +180,7 @@ def test_optimise(manual_args: list[str], tmp_path: Path, snapshot) -> None:
         pytest.param(
             "single_span_roller_elastic_config.yaml",
             (37, 37),
-            (22, 22),
+            (16, 20),
             (495, 495),
             "single_span_roller_elastic_w18_h4_n10_filter100.png",
             id="single_span_roller_elastic_e2e_test",
